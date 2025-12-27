@@ -1,0 +1,75 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  rasi      String
+  email     String?
+  createdAt DateTime @default(now())
+}
+
+model CalendarDay {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  date    DateTime @unique
+  dayType String   // Amavasai / Pournami / Normal
+}
+
+model Festival {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  tamilMonth String
+  date       DateTime
+}
+
+model ChatHistory {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  question  String
+  response  String
+  createdAt DateTime @default(now())
+}
+
+model News {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  content     String
+  date        DateTime @default(now())
+  imageUrl    String?
+  source      String?
+  category    String   @default("General")
+  createdAt   DateTime @default(now())
+}
+
+model Story {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  content     String
+  category    String   @default("General")
+  createdAt   DateTime @default(now())
+}
+
+model Tip {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  content     String
+  type        String   // vastu, astrology, general
+  createdAt   DateTime @default(now())
+}
+
+model Feature {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  route       String?
+  icon        String?
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
